@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroStock — Складдык эсеп</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">AgroStock</div>
+
+  <nav>
+    <a href="#home">Башкы бет</a>
+    <a href="#products">Продукциялар</a>
+    <a href="#warehouse">Сактоо шарттары</a>
+    <a href="stock.html">Склад</a>
+    <a href="#reports">Отчеттор</a>
+  </nav>
+
+  <div class="user-box">
+    <span id="userRole">Конок</span>
+    <button onclick="logout()" class="login-btn">Чыгуу</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="badge">Айыл чарба продукциясын эсепке алуу системасы</span>
+
+    <h1>Складдагы продукцияны башкаруу системасы</h1>
+
+    <p>
+      Бул сайт дан, тоют, жашылча жана мөмө-жемиштерди эсепке алууга,
+      сактоо мөөнөтүн көзөмөлдөөгө жана отчет түзүүгө жардам берет.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="stock.html" class="btn primary">Складды ачуу</a>
+      <a href="#reports" class="btn secondary">Отчетту көрүү</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="warehouse.jpg" alt="Склад">
+  </div>
+
+  <div class="hero-card">
+    <h3>Склад абалы</h3>
+
+    <div class="stat">
+      <span>Жалпы продукция</span>
+      <strong id="totalWeight">0 кг</strong>
+    </div>
+
+    <div class="stat">
+      <span>Складдардын саны</span>
+      <strong>3</strong>
+    </div>
+
+    <div class="stat">
+      <span>Мөөнөтү жакында бүтөт</span>
+      <strong class="danger" id="expireCount">0 партия</strong>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <h2>Продукциянын түрлөрү</h2>
+  <p class="section-text">
+    Керектүү продукциянын түрүн тандасаңыз, склад бетинде ошол категория гана көрсөтүлөт.
+  </p>
+
+  <div class="cards">
+    <div class="card" onclick="goToStock('Дан')">
+      <img src="grain.jpg" class="card-img" alt="Дан">
+      <h3>Дан</h3>
+      <p>Буудай, арпа, жүгөрү, күрүч жана сулу сыяктуу продукцияларды эсепке алуу.</p>
+    </div>
+
+    <div class="card" onclick="goToStock('Тоют')">
+      <img src="feed.jpg" class="card-img" alt="Тоют">
+      <h3>Тоют</h3>
+      <p>Кебек, комбикорм, силос, чөп жана жемдин калдыгын көзөмөлдөө.</p>
+    </div>
+
+    <div class="card" onclick="goToStock('Жашылча')">
+      <img src="vegetables.jpg" class="card-img" alt="Жашылча">
+      <h3>Жашылча</h3>
+      <p>Картошка, сабиз, пияз, капуста жана помидорду сактоо мөөнөтү менен каттоо.</p>
+    </div>
+
+    <div class="card" onclick="goToStock('Мөмө-жемиш')">
+      <img src="fruits.jpg" class="card-img" alt="Мөмө-жемиш">
+      <h3>Мөмө-жемиш</h3>
+      <p>Алма, банан, алмурут, жүзүм жана өрүктүн сактоо абалын көзөмөлдөө.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="warehouse">
+  <h2>Сактоо шарттары</h2>
+  <p class="section-text">
+    Ар бир склад түрү үчүн сунушталган температура жана нымдуулук.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Дан сактоочу склад</h3>
+      <p><b>Температура:</b> 10–18°C</p>
+      <p><b>Нымдуулук:</b> 60–70%</p>
+      <p>Дан кургак жана желдетилген жерде сакталат.</p>
+    </div>
+
+    <div class="card">
+      <h3>Жашылча сактоочу склад</h3>
+      <p><b>Температура:</b> 2–8°C</p>
+      <p><b>Нымдуулук:</b> 85–95%</p>
+      <p>Жашылчалар салкын жана нымдуулугу туруктуу жерде сакталат.</p>
+    </div>
+
+    <div class="card">
+      <h3>Муздаткыч камера</h3>
+      <p><b>Температура:</b> 0–4°C</p>
+      <p><b>Нымдуулук:</b> 85–90%</p>
+      <p>Мөмө-жемиш жана тез бузулуучу продукциялар үчүн ылайыктуу.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="reports">
+  <h2>Отчеттор жана инвентаризация</h2>
+
+  <div class="report-box">
+    <p>
+      Система продукциянын калдыгы, сактоо мөөнөтү жана жалпы запастардын абалы боюнча отчет түзөт.
+    </p>
+
+    <button onclick="window.print()">Отчетту басып чыгаруу</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AgroStock. Айыл чарба продукциясын складдык эсепке алуу системасы.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

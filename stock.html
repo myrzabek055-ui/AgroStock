@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Склад | AgroStock</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">AgroStock</div>
+
+  <nav>
+    <a href="index.html">Башкы бет</a>
+    <a href="stock.html">Склад</a>
+    <a href="index.html#reports">Отчеттор</a>
+  </nav>
+
+  <div class="user-box">
+    <span id="userRole">Конок</span>
+    <button onclick="logout()" class="login-btn">Чыгуу</button>
+  </div>
+</header>
+
+<section class="section admin-panel">
+  <h3 id="currentFilter" class="filter-title"></h3>
+
+  <div class="product-form" id="productForm">
+    <select id="productType" onchange="updateProductNames()">
+      <option value="Дан">Дан</option>
+      <option value="Тоют">Тоют</option>
+      <option value="Жашылча">Жашылча</option>
+      <option value="Мөмө-жемиш">Мөмө-жемиш</option>
+    </select>
+
+    <select id="productName">
+      <option value="">Продукцияны тандаңыз</option>
+    </select>
+
+    <input type="number" id="productWeight" placeholder="Салмагы, кг" />
+    <input type="date" id="productDate" class="date-input" />
+
+    <button onclick="addProduct()">Кошуу</button>
+  </div>
+
+  <div class="product-list">
+
+  <table class="product-table">
+    <thead>
+      <tr>
+        <th>Продукт</th>
+        <th>Түрү</th>
+        <th>Салмагы</th>
+        <th>Мөөнөтү</th>
+        <th>Статус</th>
+        <th>Аракет</th>
+      </tr>
+    </thead>
+
+    <tbody id="productList">
+    </tbody>
+  </table>
+
+</div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
